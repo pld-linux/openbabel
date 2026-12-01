@@ -10,7 +10,7 @@ Summary:	A cross-platform chemistry program and library designed to convert file
 Summary(pl.UTF-8):	Międzyplatformowy program chemiczny i biblioteka do konwersji formatów plików
 Name:		openbabel
 Version:	2.4.1
-Release:	19
+Release:	20
 License:	GPL v2
 Group:		Libraries
 #Source0Download: https://github.com/openbabel/openbabel/releases
@@ -24,6 +24,7 @@ Patch4:		gcc6.patch
 Patch5:		plugindir.patch
 Patch6:		cmake.patch
 Patch7:		gcc12.patch
+Patch8:		eigen3.patch
 URL:		http://openbabel.org/
 BuildRequires:	cairo-devel
 BuildRequires:	cmake >= 2.6.0
@@ -143,6 +144,7 @@ Wiązanie języka Ruby do biblioteki OpenBabel.
 %patch -P5 -p1
 %patch -P6 -p1
 %patch -P7 -p1
+%patch -P8 -p1
 
 %build
 %cmake . \
@@ -167,15 +169,13 @@ Wiązanie języka Ruby do biblioteki OpenBabel.
 
 %install
 rm -rf $RPM_BUILD_ROOT
-install -d $RPM_BUILD_ROOT%{py_sitedir}
+install -d $RPM_BUILD_ROOT%{py3_sitedir}
 
 %{__make} install \
 	RUBYARCHDIR=$RPM_BUILD_ROOT%{ruby_vendorarchdir} \
 	DESTDIR=$RPM_BUILD_ROOT
 
-%py_ocomp $RPM_BUILD_ROOT%{py_sitedir}
-%py_comp $RPM_BUILD_ROOT%{py_sitedir}
-%py_postclean
+%py3_comp $RPM_BUILD_ROOT%{py3_sitedir}
 
 %if %{with java}
 install -d $RPM_BUILD_ROOT%{_javadir}
